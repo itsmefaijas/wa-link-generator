@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Link and QR Generator (wa.me)</title>
+  <meta name="description" content="Make a WhatsApp click-to-chat link with a prefilled message, a QR code for your counter, and a website button. English and Arabic templates. Free, private.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>WhatsApp Link Generator</h1></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="field"><span>Country</span><select id="country"><option value="OM">Oman +968</option><option value="AE">UAE +971</option><option value="SA">Saudi Arabia +966</option><option value="QA">Qatar +974</option><option value="BH">Bahrain +973</option><option value="KW">Kuwait +965</option><option value="IN">India +91</option><option value="PK">Pakistan +92</option><option value="EG">Egypt +20</option><option value="GB">UK +44</option></select></label>
+        <label class="field"><span>WhatsApp number</span><input id="phone" inputmode="tel" placeholder="9000 0000"></label>
+      </div>
+      <p class="muted" id="note"></p>
+      <label class="field"><span>Message the customer will see ready to send (optional)</span><textarea id="text"></textarea></label>
+      <div class="chips" id="tpl"></div>
+    </section>
+    <section class="card" aria-live="polite">
+      <h2>Your link</h2>
+      <p class="out" id="url"></p>
+      <div class="actions"><button type="button" id="copy">Copy link</button><a id="open" class="primary" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;background:#25D366;color:#073b1d;border-radius:10px;padding:.75rem 1.2rem;font-weight:700">Test in WhatsApp</a></div>
+      <div class="qr" id="qr"></div>
+      <div class="actions"><button type="button" id="png">Download QR (PNG)</button><button type="button" id="svg">Download QR (SVG)</button></div>
+      <h3>Button for your website</h3>
+      <div id="btnPreview"></div>
+      <textarea id="btnHtml" readonly></textarea>
+      <p class="muted" id="msg" role="status"></p>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/wa-link-generator">Source on GitHub</a> · MIT · QR by qrcode-generator (MIT)</footer>
+  <script src="vendor/qrcode.js"></script>
+  <script src="qr.js"></script>
+  <script src="walink.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

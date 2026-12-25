@@ -1,0 +1,1 @@
+{ "name": "wa-link-generator", "version": "1.0.0", "description": "WhatsApp click-to-chat link and QR generator", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "walink.js", "scripts": { "test": "node --test" } }
