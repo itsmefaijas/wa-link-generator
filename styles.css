@@ -97,3 +97,15 @@ textarea{width:100%;min-height:5rem;padding:.6rem;border:1px solid var(--line);b
 .out{font:15px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.7rem}
 .qr{background:#fff;border-radius:12px;padding:.5rem;width:220px;margin:1rem auto}.qr svg{display:block;width:100%;height:auto}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}.chips button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:.35rem .8rem;cursor:pointer;font-size:.9rem}
+
+/* v3 features */
+#bulkTbl td{word-break:break-all;font-size:.9rem}
+#bulkTbl .bad{color:var(--err)}
+.poster{display:none}
+@media print{
+  body.print-poster>*:not(main){display:none!important}
+  body.print-poster main>*:not(#posterSheet){display:none!important}
+  body.print-poster #posterSheet{display:block;text-align:center;padding:2cm 1cm;color:#000}
+  #posterSheet h2{font-size:32pt;margin:0 0 .4cm}#posterSheet p{font-size:15pt}
+  #posterSheet .big{width:10cm;margin:.6cm auto}#posterSheet .big svg{width:100%;height:auto}
+}

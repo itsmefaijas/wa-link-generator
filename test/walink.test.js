@@ -28,3 +28,23 @@ test('links and button html', () => {
   const b = W.buttonHtml('https://wa.me/1?text=a"b', 'Chat <now>');
   assert.ok(b.includes('&quot;') && b.includes('&lt;now&gt;') && !b.includes('<now>'));
 });
+
+test('fill replaces known placeholders only', () => {
+  assert.equal(W.fill('Hi {name}, order {extra} {other}', { name: 'Ali', extra: '#12' }), 'Hi Ali, order #12 {other}');
+});
+
+test('bulk links personalise each line', () => {
+  const rows = W.bulk('9000 0000, Ali, #12\n123, Bad\n\n+971 50 123 4567, Sara', 'OM', 'Hi {name}, your order {extra} is ready');
+  assert.equal(rows.length, 3);
+  assert.equal(rows[0].link, 'https://wa.me/96890000000?text=' + encodeURIComponent('Hi Ali, your order #12 is ready'));
+  assert.equal(rows[1].ok, false);
+  assert.equal(rows[2].digits, '971501234567');
+  assert.ok(W.csv(rows).split('\n')[2].endsWith('Number looks too short or too long'));
+});
+
+test('widget snippet is escaped and positioned', () => {
+  const h = W.widgetHtml('https://wa.me/1', { side: 'left', greeting: 'Hi <b>', label: 'Chat' });
+  assert.ok(h.includes('left:20px'));
+  assert.ok(h.includes('Hi &lt;b&gt;') && !h.includes('<b>'));
+  assert.ok(W.widgetHtml('https://wa.me/1').includes('right:20px'));
+});

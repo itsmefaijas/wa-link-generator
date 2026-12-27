@@ -37,8 +37,23 @@
       <h3>Button for your website</h3>
       <div id="btnPreview"></div>
       <textarea id="btnHtml" readonly></textarea>
+      <h3>Floating chat bubble for your website</h3>
+      <div class="row">
+        <label class="field"><span>Greeting next to the bubble (optional)</span><input id="greet" placeholder="Need help? Chat with us"></label>
+        <label class="field"><span>Side of the screen</span><select id="side"><option value="right">Bottom right</option><option value="left">Bottom left</option></select></label>
+      </div>
+      <textarea id="widgetHtml" readonly></textarea>
+      <div class="actions"><button type="button" id="copyWidget">Copy bubble code</button><button type="button" id="poster">Print counter poster</button></div>
       <p class="muted" id="msg" role="status"></p>
     </section>
+    <section class="card">
+      <h2>Many links at once</h2>
+      <p class="muted">One customer per line: <code>number, name, extra</code>. Use <code>{name}</code> and <code>{extra}</code> in the message above, for example "Hi {name}, your order {extra} is ready".</p>
+      <label class="field"><span>Customers</span><textarea id="bulk" rows="4" placeholder="9000 0000, Ali, #1024"></textarea></label>
+      <table id="bulkTbl" hidden><thead><tr><th>Name</th><th>Number</th><th>Link</th></tr></thead><tbody></tbody></table>
+      <div class="actions"><button type="button" id="bulkCsv">Download CSV</button></div>
+    </section>
+    <section id="posterSheet" class="poster" aria-hidden="true"></section>
   </main>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/wa-link-generator">Source on GitHub</a> · MIT · QR by qrcode-generator (MIT) · <a href="https://github.com/itsmefaijas">More projects</a></footer>
   <script src="vendor/qrcode.js"></script>
