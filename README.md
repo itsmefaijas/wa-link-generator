@@ -22,4 +22,4 @@ QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generato
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
